@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nestly — Skip the meeting. Keep the momentum.</title>
+<link rel="preconnect" href="https://fonts.cdnfonts.com">
+<link href="https://fonts.cdnfonts.com/css/aileron" rel="stylesheet">
+<style>
+  :root{
+    --crimson: #960404;
+    --crimson-dark: #320101;
+    --crimson-bright: #F80707;
+    --teal: #039594;
+    --teal-dark: #013131;
+    --off-white: #FAF9F7;
+    --ink: #221512;
+    --ink-soft: #5b4a46;
+    --line: rgba(34,21,18,0.12);
+
+    --fs-eyebrow: clamp(0.72rem, 0.68rem + 0.15vw, 0.82rem);
+    --fs-h1: clamp(2.6rem, 2rem + 3.4vw, 5.4rem);
+    --fs-h2: clamp(2rem, 1.6rem + 2vw, 3.4rem);
+    --fs-h3: clamp(1.2rem, 1.05rem + 0.55vw, 1.55rem);
+    --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.15rem);
+    --fs-small: 0.9rem;
+
+    --max: 1180px;
+    --pad: clamp(1.25rem, 1rem + 2vw, 3rem);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--off-white);
+    color:var(--ink);
+    font-family:'Aileron', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img,svg{display:block; max-width:100%;}
+
+  a{color:inherit; text-decoration:none;}
+
+  :focus-visible{
+    outline:3px solid var(--teal);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding-left:var(--pad);
+    padding-right:var(--pad);
+  }
+
+  .section{
+    padding-top:clamp(3.5rem, 3rem + 3vw, 7rem);
+    padding-bottom:clamp(3.5rem, 3rem + 3vw, 7rem);
+  }
+
+  .eyebrow{
+    font-family:'Aileron', sans-serif;
+    font-weight:700;
+    font-size:var(--fs-eyebrow);
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--crimson);
+    margin:0 0 0.9rem;
+  }
+  .eyebrow.teal{color:var(--teal);}
+  .eyebrow.on-dark{color:var(--off-white); opacity:0.78;}
+
+  h1,h2,h3{
+    font-family:'Aileron', sans-serif;
+    margin:0;
+    line-height:1.04;
+    letter-spacing:-0.01em;
+  }
+  h1{font-weight:900; font-size:var(--fs-h1);}
+  h2{font-weight:800; font-size:var(--fs-h2);}
+  h3{font-weight:700; font-size:var(--fs-h3); line-height:1.2;}
+
+  p{margin:0;}
+  .lede{font-size:var(--fs-body); color:var(--ink-soft); max-width:38em;}
+
+  mark{
+    background:none;
+    color:var(--crimson);
+    position:relative;
+    font-weight:900;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(250,249,247,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:2rem;
+    padding-top:1rem;
+    padding-bottom:1rem;
+  }
+  .nav-links{
+    display:flex;
+    gap:2.2rem;
+    font-weight:600;
+    font-size:0.95rem;
+    color:var(--ink-soft);
+  }
+  .nav-links a:hover{color:var(--crimson);}
+  @media (max-width:680px){
+    .nav-links{display:none;}
+  }
+  .wordmark{
+    font-weight:900;
+    font-size:1.3rem;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+  }
+  .wordmark span{color:var(--crimson);}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5em;
+    font-family:'Aileron', sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    padding:0.75em 1.4em;
+    border-radius:100px;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--crimson); color:var(--off-white);}
+  .btn-primary:hover{background:var(--crimson-bright); transform:translateY(-1px);}
+  .btn-ghost-dark{border-color:var(--off-white); color:var(--off-white); background:transparent;}
+  .btn-ghost-dark:hover{background:var(--off-white); color:var(--crimson-dark);}
+  .btn-small{padding:0.55em 1.1em; font-size:0.85rem;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding-top:clamp(3rem, 2.5rem + 4vw, 6.5rem);
+    padding-bottom:clamp(3rem, 2.5rem + 3vw, 6rem);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid-bg{
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 20%, black 0%, transparent 70%);
+    opacity:0.6;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;}
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:clamp(2rem, 1.5rem + 2vw, 4rem);
+    align-items:center;
+  }
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;}
+  }
+  .hero-copy{max-width:42em;}
+  .eyebrow-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:0.55em;
+    background:rgba(150,4,4,0.08);
+    color:var(--crimson);
+    padding:0.5em 1.15em;
+    border-radius:100px;
+    font-weight:700;
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    text-transform:none;
+    margin:0 0 1.3rem;
+  }
+  .eyebrow-pill .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--crimson);
+    display:inline-block;
+  }
+  .hero h1{margin-bottom:0.7rem;}
+  .hero-tagline{
+    font-weight:800;
+    font-size:1.15rem;
+    color:var(--teal);
+    margin:0.5rem 0 0;
+    letter-spacing:-0.01em;
+  }
+  .hero-cta-row{
+    display:flex;
+    align-items:center;
+    gap:1.4rem;
+    flex-wrap:wrap;
+    margin-top:2rem;
+  }
+  .hero-cta-row .fine{font-size:var(--fs-small); color:var(--ink-soft);}
+
+  /* ---------- check-in mockup card ---------- */
+  .checkin-card{
+    background:#fff;
+    border-radius:20px;
+    border:1px solid var(--line);
+    box-shadow:0 36px 70px -30px rgba(34,21,18,0.28);
+    padding:clamp(1.3rem, 1.1rem + 1vw, 1.8rem);
+  }
+  .checkin-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:1rem;
+    margin-bottom:1.3rem;
+  }
+  .checkin-who{display:flex; align-items:center; gap:0.8rem;}
+  .checkin-avatar{
+    width:40px; height:40px; border-radius:50%;
+    background:var(--crimson); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:0.82rem; flex-shrink:0;
+  }
+  .checkin-name{font-weight:800; font-size:0.95rem;}
+  .checkin-meta{font-size:0.78rem; color:var(--ink-soft); margin-top:0.1rem;}
+  .checkin-via{
+    font-size:0.7rem; font-weight:700;
+    background:var(--off-white); color:var(--ink-soft);
+    padding:0.35em 0.85em; border-radius:100px;
+    border:1px solid var(--line);
+    white-space:nowrap;
+  }
+  .checkin-block{
+    background:var(--off-white);
+    border-radius:12px;
+    padding:0.9rem 1.05rem;
+    margin-bottom:0.7rem;
+  }
+  .checkin-block .ci-label{
+    font-size:0.66rem; font-weight:800; letter-spacing:0.1em;
+    color:var(--crimson); margin-bottom:0.4rem; display:block;
+  }
+  .checkin-block p{font-size:0.92rem; color:var(--ink); line-height:1.45;}
+  .checkin-foot{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:1.1rem; padding-top:1.1rem;
+    border-top:1px solid var(--line);
+    flex-wrap:wrap; gap:0.7rem;
+  }
+  .health-dots{display:flex; align-items:center; gap:5px;}
+  .health-dots .dot-bar{width:14px; height:6px; border-radius:3px; background:var(--line);}
+  .health-dots .dot-bar.filled{background:var(--crimson);}
+  .health-label{font-size:0.8rem; font-weight:700; color:var(--ink-soft); margin-left:0.5rem;}
+  .checked-pill{
+    font-size:0.74rem; font-weight:800; color:var(--teal-dark);
+    background:rgba(3,149,148,0.12);
+    padding:0.35em 0.9em; border-radius:100px;
+  }
+
+  /* ---------- problem / graveyard ---------- */
+  .problem{
+    background:var(--crimson-dark);
+    color:var(--off-white);
+  }
+  .problem .lede{color:rgba(250,249,247,0.78);}
+  .problem h2{color:var(--off-white); max-width:18em;}
+  .problem-head{max-width:42em; margin-bottom:clamp(2.2rem, 2rem + 2vw, 3.5rem);}
+
+  .graveyard{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1.1rem;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  @media (max-width:880px){
+    .graveyard{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width:480px){
+    .graveyard{grid-template-columns:1fr;}
+  }
+
+  .tombstone{
+    background:var(--off-white);
+    color:var(--crimson-dark);
+    border-radius:46% 46% 8px 8px / 60px 60px 8px 8px;
+    padding:2.1rem 1.2rem 1.5rem;
+    text-align:center;
+    max-width:260px;
+    margin:0 auto;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.5s ease, transform 0.5s ease;
+  }
+  .tombstone.is-visible{opacity:1; transform:translateY(0);}
+  .tombstone .rip{
+    font-size:0.7rem;
+    font-weight:800;
+    letter-spacing:0.16em;
+    color:var(--teal);
+    margin-bottom:0.6rem;
+    display:block;
+  }
+  .tombstone .meeting-name{
+    font-weight:800;
+    font-size:1.05rem;
+    text-decoration:line-through;
+    text-decoration-thickness:2px;
+    text-decoration-color:var(--crimson);
+    margin-bottom:0.55rem;
+  }
+  .tombstone .epitaph{
+    font-size:0.85rem;
+    font-style:italic;
+    color:var(--ink-soft);
+    line-height:1.4;
+  }
+
+  /* ---------- how it works ---------- */
+  .how{background:var(--off-white);}
+  .how-head{max-width:40em; margin-bottom:clamp(1.6rem, 1.4rem + 1vw, 2.2rem);}
+
+  .before-after{
+    display:flex;
+    align-items:center;
+    gap:1.6rem;
+    flex-wrap:wrap;
+    padding:1.2rem 1.4rem;
+    background:rgba(150,4,4,0.04);
+    border:1px solid var(--line);
+    border-radius:16px;
+    margin-bottom:clamp(2.2rem, 2rem + 2vw, 3.2rem);
+  }
+  .ba-label{
+    font-weight:800;
+    font-size:0.68rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:0.6rem;
+  }
+  .ba-before .ba-label{color:var(--crimson);}
+  .ba-after .ba-label{color:var(--teal);}
+  .ba-tombstones{display:flex; gap:0.6rem;}
+  .tombstone--mini{
+    max-width:118px;
+    padding:1rem 0.6rem 0.7rem;
+    border-radius:42% 42% 6px 6px / 34px 34px 6px 6px;
+    background:#fff;
+    border:1px solid var(--line);
+  }
+  .tombstone--mini .rip{font-size:0.55rem; margin-bottom:0.3rem;}
+  .tombstone--mini .meeting-name{font-size:0.74rem; margin-bottom:0; text-decoration-thickness:1.5px;}
+  .ba-arrow{font-size:1.5rem; font-weight:900; color:var(--ink-soft); line-height:1;}
+  .ba-after p{font-weight:700; color:var(--ink); font-size:0.96rem; max-width:16em; margin:0;}
+  @media (max-width:560px){
+    .before-after{flex-direction:column; align-items:flex-start;}
+    .ba-arrow{transform:rotate(90deg); align-self:center;}
+  }
+
+  .loop{
+    display:grid;
+    grid-template-columns:1fr auto 1fr auto 1fr;
+    gap:1.2rem;
+    align-items:start;
+  }
+  @media (max-width:900px){
+    .loop{grid-template-columns:1fr; gap:1.6rem;}
+    .loop .arrow{transform:rotate(90deg); justify-self:center;}
+  }
+
+  .step{
+    background:#fff;
+    border:1px solid var(--line);
+    border-top:4px solid var(--teal);
+    border-radius:14px;
+    padding:1.6rem 1.4rem;
+  }
+  .step .step-num{
+    font-weight:900;
+    font-size:0.8rem;
+    color:var(--teal);
+    letter-spacing:0.1em;
+    margin-bottom:0.7rem;
+    display:block;
+  }
+  .step h3{margin-bottom:0.5rem;}
+  .step p{color:var(--ink-soft); font-size:0.95rem;}
+  .arrow{
+    align-self:center;
+    color:var(--teal);
+    font-size:1.6rem;
+    font-weight:900;
+  }
+
+  /* ---------- features ---------- */
+  .features{background:var(--off-white); border-top:1px solid var(--line);}
+  .features-head{max-width:40em; margin-bottom:clamp(2.2rem, 2rem + 2vw, 3.2rem);}
+
+  .feature-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:1.4rem;
+  }
+  @media (max-width:880px){
+    .feature-grid{grid-template-columns:1fr;}
+  }
+
+  .feature-big{
+    background:var(--teal-dark);
+    color:var(--off-white);
+    border-radius:18px;
+    padding:clamp(1.8rem, 1.5rem + 1.5vw, 2.6rem);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:300px;
+  }
+  .feature-big h3{font-size:var(--fs-h3); margin-bottom:0.7rem;}
+  .feature-big p{color:rgba(250,249,247,0.8); font-size:0.97rem;}
+  .feature-big .tag{
+    font-weight:800;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:#7fe9e8;
+    margin-bottom:0.9rem;
+    display:block;
+  }
+
+  .feature-stack{display:flex; flex-direction:column; gap:1.4rem;}
+  .feature-small{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.5rem;
+    flex:1;
+  }
+  .feature-small .tag{
+    font-weight:800;
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--crimson);
+    margin-bottom:0.7rem;
+    display:block;
+  }
+  .feature-small h3{font-size:1.1rem; margin-bottom:0.4rem;}
+  .feature-small p{color:var(--ink-soft); font-size:0.92rem;}
+
+  .stat-row{display:flex; gap:1.8rem; margin-top:1.4rem; flex-wrap:wrap;}
+  .stat-row .stat{font-weight:900; font-size:1.6rem; color:#7fe9e8;}
+  .stat-row .stat-label{font-size:0.78rem; color:rgba(250,249,247,0.65); margin-top:0.2rem;}
+
+  /* ---------- pricing ---------- */
+  .pricing{background:var(--crimson-dark); color:var(--off-white);}
+  .pricing-head{max-width:36em; margin-bottom:clamp(2.2rem, 2rem + 2vw, 3rem);}
+  .pricing-head .lede{color:rgba(250,249,247,0.78);}
+
+  .price-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1.4rem;
+  }
+  @media (max-width:760px){
+    .price-grid{grid-template-columns:1fr;}
+  }
+
+  .price-card{
+    background:var(--off-white);
+    color:var(--ink);
+    border-radius:18px;
+    padding:clamp(1.8rem, 1.5rem + 1vw, 2.4rem);
+    display:flex;
+    flex-direction:column;
+  }
+  .price-card.is-pro{
+    background:linear-gradient(180deg, #ffffff 0%, #fff3f3 100%);
+    border:3px solid var(--crimson-bright);
+    position:relative;
+    box-shadow:0 22px 50px -18px rgba(150,4,4,0.5);
+  }
+  @media (min-width:761px){
+    .price-card.is-pro{ transform:scale(1.04); }
+  }
+  .price-card .plan-name{font-weight:800; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal);}
+  .price-card.is-pro .plan-name{color:var(--crimson);}
+  .price-card .price{font-weight:900; font-size:2.6rem; margin:0.6rem 0 0.2rem;}
+  .price-card .price small{font-size:1rem; font-weight:600; color:var(--ink-soft);}
+  .price-card .limit{font-size:0.92rem; color:var(--ink-soft); margin-bottom:1.3rem;}
+  .price-card ul{list-style:none; padding:0; margin:0 0 1.6rem; display:flex; flex-direction:column; gap:0.6rem; font-size:0.92rem;}
+  .price-card li{padding-left:1.3em; position:relative;}
+  .price-card li::before{content:"+"; position:absolute; left:0; font-weight:900; color:var(--teal);}
+  .price-card.is-pro li::before{color:var(--crimson);}
+  .price-card .btn{margin-top:auto; align-self:flex-start;}
+  .badge{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    background:var(--crimson-bright); color:#fff;
+    font-size:0.68rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase;
+    padding:0.4em 1.1em; border-radius:100px;
+    white-space:nowrap;
+    box-shadow:0 8px 16px -4px rgba(150,4,4,0.55);
+  }
+
+  /* ---------- social proof ---------- */
+  .proof{background:var(--off-white);}
+  .proof-head{max-width:36em; margin-bottom:clamp(2.2rem, 2rem + 2vw, 3rem);}
+
+  .quote-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1.3rem;
+  }
+  @media (max-width:900px){
+    .quote-grid{grid-template-columns:1fr;}
+  }
+
+  .quote-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-left:5px solid var(--crimson);
+    border-radius:4px 14px 14px 4px;
+    padding:1.7rem 1.5rem;
+    display:flex;
+    flex-direction:column;
+  }
+  .quote-card p.quote-text{
+    font-size:1.02rem;
+    line-height:1.55;
+    margin-bottom:1.3rem;
+    color:var(--ink);
+  }
+  .quote-card .who{margin-top:auto;}
+  .quote-card .name{font-weight:800; font-size:0.95rem;}
+  .quote-card .role{font-size:0.82rem; color:var(--teal); font-weight:600;}
+
+  /* ---------- final cta ---------- */
+  .final-cta{
+    background:var(--teal-dark);
+    color:var(--off-white);
+    text-align:center;
+  }
+  .final-cta .inner{max-width:34em; margin:0 auto;}
+  .final-cta h2{margin-bottom:1rem;}
+  .final-cta .lede{color:rgba(250,249,247,0.78); margin:0 auto 2rem; text-align:center;}
+  .final-cta .btn-primary{background:var(--crimson); white-space:normal; text-align:center; max-width:300px; line-height:1.3;}
+  .final-cta .btn-primary:hover{background:var(--crimson-bright);}
+
+  footer{
+    background:var(--ink);
+    color:rgba(250,249,247,0.6);
+    padding:2rem var(--pad);
+    text-align:center;
+    font-size:0.85rem;
+  }
+  footer .wordmark{color:rgba(250,249,247,0.85); font-size:1rem; margin-bottom:0.4rem;}
+  footer .wordmark span{color:#ff6f6f;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-row">
+    <div class="wordmark">Nest<span>ly</span></div>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#pricing">Get started free</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow-pill"><span class="dot"></span> Async standups for remote teams</p>
+        <h1>Your stand-up just ate <mark>the best part of your morning</mark>.</h1>
+        <p class="hero-tagline">Skip the meeting. Keep the momentum.</p>
+        <p class="lede" style="margin-top:1.2rem;">
+          Nestly replaces it with three sharp questions, answered on your own time. Your team stays informed. Nobody loses their morning to a status update.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="#pricing">Get started free</a>
+          <span class="fine">Free for teams up to 5 — no credit card.</span>
+        </div>
+      </div>
+      <div class="checkin-card reveal">
+        <div class="checkin-head">
+          <div class="checkin-who">
+            <div class="checkin-avatar">SC</div>
+            <div>
+              <div class="checkin-name">Sarah · Check-in</div>
+              <div class="checkin-meta">Today at 9:04am</div>
+            </div>
+          </div>
+          <span class="checkin-via">via Slack</span>
+        </div>
+        <div class="checkin-block">
+          <span class="ci-label">YESTERDAY</span>
+          <p>Shipped the onboarding redesign, handed off to QA.</p>
+        </div>
+        <div class="checkin-block">
+          <span class="ci-label">TODAY</span>
+          <p>Fixing a mobile nav edge case, syncing with design after lunch.</p>
+        </div>
+        <div class="checkin-block" style="margin-bottom:0;">
+          <span class="ci-label">BLOCKERS</span>
+          <p>None — good to go.</p>
+        </div>
+        <div class="checkin-foot">
+          <div class="health-dots">
+            <span class="dot-bar filled"></span>
+            <span class="dot-bar filled"></span>
+            <span class="dot-bar filled"></span>
+            <span class="dot-bar filled"></span>
+            <span class="dot-bar"></span>
+            <span class="health-label">Team health: 4/5</span>
+          </div>
+          <span class="checked-pill">5/6 checked in</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section problem">
+  <div class="wrap">
+    <div class="problem-head" style="margin-bottom:0;">
+      <p class="eyebrow on-dark">The problem</p>
+      <h2>It's not the meeting. It's the interruption.</h2>
+      <p class="lede" style="margin-top:1rem;">
+        Daily standups are time-sinks that disrupt flow and force synchronous presence unnecessarily — pulling everyone into the same fifteen minutes, whether or not there's anything to say. The real cost isn't the time on the clock. It's the twenty minutes of focus on either side of it that nobody gets back.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section how" id="how-it-works">
+  <div class="wrap">
+    <div class="how-head reveal">
+      <p class="eyebrow teal">How it works</p>
+      <h2>One loop. No calendar invite.</h2>
+    </div>
+    <div class="before-after reveal">
+      <div class="ba-before">
+        <span class="ba-label">Before</span>
+        <div class="ba-tombstones">
+          <div class="tombstone tombstone--mini">
+            <span class="rip">R.I.P.</span>
+            <p class="meeting-name">Daily Standup</p>
+          </div>
+          <div class="tombstone tombstone--mini">
+            <span class="rip">R.I.P.</span>
+            <p class="meeting-name">Status Sync</p>
+          </div>
+        </div>
+      </div>
+      <div class="ba-arrow" aria-hidden="true">→</div>
+      <div class="ba-after">
+        <span class="ba-label">After</span>
+        <p>Three questions, async. Done before your coffee's cold.</p>
+      </div>
+    </div>
+    <div class="loop">
+      <div class="step reveal">
+        <span class="step-num">PROMPT</span>
+        <h3>Nestly asks three questions</h3>
+        <p>Short, specific check-in prompts go out async — no scheduling, no "can everyone hear me?"</p>
+      </div>
+      <div class="arrow reveal" aria-hidden="true">→</div>
+      <div class="step reveal">
+        <span class="step-num">RESPONSE</span>
+        <h3>Your team answers on their time</h3>
+        <p>Before coffee, after a meeting, whenever — answers take under two minutes, written, not performed.</p>
+      </div>
+      <div class="arrow reveal" aria-hidden="true">→</div>
+      <div class="step reveal">
+        <span class="step-num">SUMMARY</span>
+        <h3>Nestly writes the recap</h3>
+        <p>One clean summary, delivered to Slack. You read it in the time it takes to read it — not longer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section features" id="features">
+  <div class="wrap">
+    <div class="features-head reveal">
+      <p class="eyebrow">Features</p>
+      <h2>Built for Slack, and for noticing what standups miss.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-big reveal">
+        <div>
+          <span class="tag">Slack delivery</span>
+          <h3>Updates land where the work already happens.</h3>
+          <p>No new app to check, no dashboard to remember. Check-in prompts and summaries post straight into the channels your team already lives in — Nestly disappears into the workflow instead of adding to it.</p>
+        </div>
+        <div class="stat-row">
+          <div>
+            <div class="stat">0</div>
+            <div class="stat-label">extra apps to open</div>
+          </div>
+          <div>
+            <div class="stat">1</div>
+            <div class="stat-label">channel, fully synced</div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-big reveal" style="background:var(--crimson-dark);">
+        <div>
+          <span class="tag" style="color:#ffb3b3;">Team health score</span>
+          <h3>Weekly analytics on burnout risk and velocity.</h3>
+          <p>Nestly reads the pattern behind the answers — slowing response times, rising blocker mentions, flattening sentiment — and turns it into one number you can actually act on before someone burns out quietly.</p>
+        </div>
+      </div>
+    </div>
+    <div class="feature-stack" style="margin-top:1.4rem; flex-direction:row; flex-wrap:wrap;">
+      <div class="feature-small reveal" style="min-width:240px;">
+        <span class="tag">Async check-ins</span>
+        <h3>Three questions. That's it.</h3>
+        <p>Structured prompts keep updates brief by design — no rambling, no filler, no "let me share my screen."</p>
+      </div>
+      <div class="feature-small reveal" style="min-width:240px;">
+        <span class="tag">Automatic summaries</span>
+        <h3>Read the recap, skip the entries.</h3>
+        <p>Nestly rolls up every response into one summary, so you get the signal without reading the whole thread.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing" id="pricing">
+  <div class="wrap">
+    <div class="pricing-head reveal">
+      <p class="eyebrow on-dark">Pricing</p>
+      <h2>Simple, by the seat.</h2>
+      <p class="lede" style="margin-top:1rem;">No tiers to decode. Free while you're small, $12 a seat once you're not.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <span class="plan-name">Free</span>
+        <div class="price">$0</div>
+        <div class="limit">Up to 5 seats</div>
+        <ul>
+          <li>Async 3-question check-ins</li>
+          <li>Automatic summaries</li>
+          <li>Slack delivery</li>
+        </ul>
+        <a class="btn btn-primary" href="#" style="background:var(--teal);">Start free</a>
+      </div>
+      <div class="price-card is-pro reveal">
+        <span class="badge">Most Popular</span>
+        <span class="plan-name">Pro</span>
+        <div class="price">$12<small>/seat/mo</small></div>
+        <div class="limit">6+ seats</div>
+        <ul>
+          <li>Everything in Free</li>
+          <li>Team health score</li>
+          <li>Priority support</li>
+        </ul>
+        <a class="btn btn-primary" href="#">Get started free</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section proof" id="reviews">
+  <div class="wrap">
+    <div class="proof-head reveal">
+      <p class="eyebrow">Social proof</p>
+      <h2>Testimonials from the front lines.</h2>
+    </div>
+    <div class="quote-grid">
+      <div class="quote-card reveal">
+        <p class="quote-text">"We tracked it for a full sprint before I believed it: 2.5 hours of deep work back per person, per week, the moment we dropped our 9am sync. Our 14-person eng team hasn't missed a standup since — because there isn't one anymore."</p>
+        <div class="who">
+          <div class="name">Sarah Chen</div>
+          <div class="role">Head of Ops, Orbit Design</div>
+        </div>
+      </div>
+      <div class="quote-card reveal">
+        <p class="quote-text">"I used to sit through the 9:00 AM 'uh, what did I do yesterday' circus with eleven people staring at a Zoom grid. Now the Nestly summary hits Slack at 8:47 and I read it with my coffee. We haven't booked a live standup in four months."</p>
+        <div class="who">
+          <div class="name">Marcus Thorne</div>
+          <div class="role">Founder, Syntax Engineering</div>
+        </div>
+      </div>
+      <div class="quote-card reveal">
+        <p class="quote-text">"Context-switching just to type 'no blockers' was showing up in our own cycle-time chart — I could point to the dip. Since we switched to Nestly, PRs ship about a day faster and nobody's calendar has a 9am hole in it."</p>
+        <div class="who">
+          <div class="name">Elena Rodriguez</div>
+          <div class="role">Engineering Lead, Bloom</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section final-cta">
+  <div class="wrap inner">
+    <p class="eyebrow on-dark">Last thing</p>
+    <h2>Reclaim your mornings.</h2>
+    <p class="lede">Five seats, free, forever. Upgrade only when your team outgrows it.</p>
+    <a class="btn btn-primary" href="#pricing">Start your first async standup today — free.</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wordmark">Nest<span>ly</span></div>
+  <p>Skip the meeting. Keep the momentum.</p>
+</footer>
+
+<script>
+  (function(){
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var targets = document.querySelectorAll('.reveal, .tombstone');
+    if(reduceMotion || !('IntersectionObserver' in window)){
+      targets.forEach(function(el){ el.classList.add('is-visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    targets.forEach(function(el){ observer.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
