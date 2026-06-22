@@ -3,864 +3,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nestly — Skip the meeting. Keep the momentum.</title>
+<title>Budget App — Hotel Consult</title>
 <link rel="preconnect" href="https://fonts.cdnfonts.com">
 <link href="https://fonts.cdnfonts.com/css/aileron" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
-  :root{
-    --crimson: #960404;
-    --crimson-dark: #320101;
-    --crimson-bright: #F80707;
-    --teal: #039594;
-    --teal-dark: #013131;
-    --off-white: #FAF9F7;
-    --ink: #221512;
-    --ink-soft: #5b4a46;
-    --line: rgba(34,21,18,0.12);
-
-    --fs-eyebrow: clamp(0.72rem, 0.68rem + 0.15vw, 0.82rem);
-    --fs-h1: clamp(2.6rem, 2rem + 3.4vw, 5.4rem);
-    --fs-h2: clamp(2rem, 1.6rem + 2vw, 3.4rem);
-    --fs-h3: clamp(1.2rem, 1.05rem + 0.55vw, 1.55rem);
-    --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.15rem);
-    --fs-small: 0.9rem;
-
-    --max: 1180px;
-    --pad: clamp(1.25rem, 1rem + 2vw, 3rem);
-  }
-
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
-  }
-
-  body{
-    margin:0;
-    background:var(--off-white);
-    color:var(--ink);
-    font-family:'Aileron', sans-serif;
-    font-weight:400;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  img,svg{display:block; max-width:100%;}
-
-  a{color:inherit; text-decoration:none;}
-
-  :focus-visible{
-    outline:3px solid var(--teal);
-    outline-offset:3px;
-    border-radius:4px;
-  }
-
-  .wrap{
-    max-width:var(--max);
-    margin:0 auto;
-    padding-left:var(--pad);
-    padding-right:var(--pad);
-  }
-
-  .section{
-    padding-top:clamp(3.5rem, 3rem + 3vw, 7rem);
-    padding-bottom:clamp(3.5rem, 3rem + 3vw, 7rem);
-  }
-
-  .eyebrow{
-    font-family:'Aileron', sans-serif;
-    font-weight:700;
-    font-size:var(--fs-eyebrow);
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--crimson);
-    margin:0 0 0.9rem;
-  }
-  .eyebrow.teal{color:var(--teal);}
-  .eyebrow.on-dark{color:var(--off-white); opacity:0.78;}
-
-  h1,h2,h3{
-    font-family:'Aileron', sans-serif;
-    margin:0;
-    line-height:1.04;
-    letter-spacing:-0.01em;
-  }
-  h1{font-weight:900; font-size:var(--fs-h1);}
-  h2{font-weight:800; font-size:var(--fs-h2);}
-  h3{font-weight:700; font-size:var(--fs-h3); line-height:1.2;}
-
-  p{margin:0;}
-  .lede{font-size:var(--fs-body); color:var(--ink-soft); max-width:38em;}
-
-  mark{
-    background:none;
-    color:var(--crimson);
-    position:relative;
-    font-weight:900;
-  }
-
-  /* ---------- header ---------- */
-  header{
-    position:sticky;
-    top:0;
-    z-index:50;
-    background:rgba(250,249,247,0.92);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:2rem;
-    padding-top:1rem;
-    padding-bottom:1rem;
-  }
-  .nav-links{
-    display:flex;
-    gap:2.2rem;
-    font-weight:600;
-    font-size:0.95rem;
-    color:var(--ink-soft);
-  }
-  .nav-links a:hover{color:var(--crimson);}
-  @media (max-width:680px){
-    .nav-links{display:none;}
-  }
-  .wordmark{
-    font-weight:900;
-    font-size:1.3rem;
-    letter-spacing:-0.02em;
-    color:var(--ink);
-  }
-  .wordmark span{color:var(--crimson);}
-
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:0.5em;
-    font-family:'Aileron', sans-serif;
-    font-weight:700;
-    font-size:0.95rem;
-    padding:0.75em 1.4em;
-    border-radius:100px;
-    border:2px solid transparent;
-    cursor:pointer;
-    transition:transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    white-space:nowrap;
-  }
-  .btn-primary{background:var(--crimson); color:var(--off-white);}
-  .btn-primary:hover{background:var(--crimson-bright); transform:translateY(-1px);}
-  .btn-ghost-dark{border-color:var(--off-white); color:var(--off-white); background:transparent;}
-  .btn-ghost-dark:hover{background:var(--off-white); color:var(--crimson-dark);}
-  .btn-small{padding:0.55em 1.1em; font-size:0.85rem;}
-
-  /* ---------- hero ---------- */
-  .hero{
-    padding-top:clamp(3rem, 2.5rem + 4vw, 6.5rem);
-    padding-bottom:clamp(3rem, 2.5rem + 3vw, 6rem);
-    position:relative;
-    overflow:hidden;
-  }
-  .hero-grid-bg{
-    position:absolute;
-    inset:0;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 60% at 70% 20%, black 0%, transparent 70%);
-    opacity:0.6;
-    pointer-events:none;
-  }
-  .hero-inner{position:relative;}
-  .hero-grid{
-    position:relative;
-    display:grid;
-    grid-template-columns:1.05fr 0.95fr;
-    gap:clamp(2rem, 1.5rem + 2vw, 4rem);
-    align-items:center;
-  }
-  @media (max-width:960px){
-    .hero-grid{grid-template-columns:1fr;}
-  }
-  .hero-copy{max-width:42em;}
-  .eyebrow-pill{
-    display:inline-flex;
-    align-items:center;
-    gap:0.55em;
-    background:rgba(150,4,4,0.08);
-    color:var(--crimson);
-    padding:0.5em 1.15em;
-    border-radius:100px;
-    font-weight:700;
-    font-size:0.78rem;
-    letter-spacing:0.04em;
-    text-transform:none;
-    margin:0 0 1.3rem;
-  }
-  .eyebrow-pill .dot{
-    width:6px; height:6px; border-radius:50%;
-    background:var(--crimson);
-    display:inline-block;
-  }
-  .hero h1{margin-bottom:0.7rem;}
-  .hero-tagline{
-    font-weight:800;
-    font-size:1.15rem;
-    color:var(--teal);
-    margin:0.5rem 0 0;
-    letter-spacing:-0.01em;
-  }
-  .hero-cta-row{
-    display:flex;
-    align-items:center;
-    gap:1.4rem;
-    flex-wrap:wrap;
-    margin-top:2rem;
-  }
-  .hero-cta-row .fine{font-size:var(--fs-small); color:var(--ink-soft);}
-
-  /* ---------- check-in mockup card ---------- */
-  .checkin-card{
-    background:#fff;
-    border-radius:20px;
-    border:1px solid var(--line);
-    box-shadow:0 36px 70px -30px rgba(34,21,18,0.28);
-    padding:clamp(1.3rem, 1.1rem + 1vw, 1.8rem);
-  }
-  .checkin-head{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:1rem;
-    margin-bottom:1.3rem;
-  }
-  .checkin-who{display:flex; align-items:center; gap:0.8rem;}
-  .checkin-avatar{
-    width:40px; height:40px; border-radius:50%;
-    background:var(--crimson); color:#fff;
-    display:flex; align-items:center; justify-content:center;
-    font-weight:800; font-size:0.82rem; flex-shrink:0;
-  }
-  .checkin-name{font-weight:800; font-size:0.95rem;}
-  .checkin-meta{font-size:0.78rem; color:var(--ink-soft); margin-top:0.1rem;}
-  .checkin-via{
-    font-size:0.7rem; font-weight:700;
-    background:var(--off-white); color:var(--ink-soft);
-    padding:0.35em 0.85em; border-radius:100px;
-    border:1px solid var(--line);
-    white-space:nowrap;
-  }
-  .checkin-block{
-    background:var(--off-white);
-    border-radius:12px;
-    padding:0.9rem 1.05rem;
-    margin-bottom:0.7rem;
-  }
-  .checkin-block .ci-label{
-    font-size:0.66rem; font-weight:800; letter-spacing:0.1em;
-    color:var(--crimson); margin-bottom:0.4rem; display:block;
-  }
-  .checkin-block p{font-size:0.92rem; color:var(--ink); line-height:1.45;}
-  .checkin-foot{
-    display:flex; align-items:center; justify-content:space-between;
-    margin-top:1.1rem; padding-top:1.1rem;
-    border-top:1px solid var(--line);
-    flex-wrap:wrap; gap:0.7rem;
-  }
-  .health-dots{display:flex; align-items:center; gap:5px;}
-  .health-dots .dot-bar{width:14px; height:6px; border-radius:3px; background:var(--line);}
-  .health-dots .dot-bar.filled{background:var(--crimson);}
-  .health-label{font-size:0.8rem; font-weight:700; color:var(--ink-soft); margin-left:0.5rem;}
-  .checked-pill{
-    font-size:0.74rem; font-weight:800; color:var(--teal-dark);
-    background:rgba(3,149,148,0.12);
-    padding:0.35em 0.9em; border-radius:100px;
-  }
-
-  /* ---------- problem / graveyard ---------- */
-  .problem{
-    background:var(--crimson-dark);
-    color:var(--off-white);
-  }
-  .problem .lede{color:rgba(250,249,247,0.78);}
-  .problem h2{color:var(--off-white); max-width:18em;}
-  .problem-head{max-width:42em; margin-bottom:clamp(2.2rem, 2rem + 2vw, 3.5rem);}
-
-  .graveyard{
-    display:grid;
-    grid-template-columns:repeat(4, 1fr);
-    gap:1.1rem;
-    list-style:none;
-    margin:0;
-    padding:0;
-  }
-  @media (max-width:880px){
-    .graveyard{grid-template-columns:repeat(2, 1fr);}
-  }
-  @media (max-width:480px){
-    .graveyard{grid-template-columns:1fr;}
-  }
-
-  .tombstone{
-    background:var(--off-white);
-    color:var(--crimson-dark);
-    border-radius:46% 46% 8px 8px / 60px 60px 8px 8px;
-    padding:2.1rem 1.2rem 1.5rem;
-    text-align:center;
-    max-width:260px;
-    margin:0 auto;
-    opacity:0;
-    transform:translateY(14px);
-    transition:opacity 0.5s ease, transform 0.5s ease;
-  }
-  .tombstone.is-visible{opacity:1; transform:translateY(0);}
-  .tombstone .rip{
-    font-size:0.7rem;
-    font-weight:800;
-    letter-spacing:0.16em;
-    color:var(--teal);
-    margin-bottom:0.6rem;
-    display:block;
-  }
-  .tombstone .meeting-name{
-    font-weight:800;
-    font-size:1.05rem;
-    text-decoration:line-through;
-    text-decoration-thickness:2px;
-    text-decoration-color:var(--crimson);
-    margin-bottom:0.55rem;
-  }
-  .tombstone .epitaph{
-    font-size:0.85rem;
-    font-style:italic;
-    color:var(--ink-soft);
-    line-height:1.4;
-  }
-
-  /* ---------- how it works ---------- */
-  .how{background:var(--off-white);}
-  .how-head{max-width:40em; margin-bottom:clamp(1.6rem, 1.4rem + 1vw, 2.2rem);}
-
-  .before-after{
-    display:flex;
-    align-items:center;
-    gap:1.6rem;
-    flex-wrap:wrap;
-    padding:1.2rem 1.4rem;
-    background:rgba(150,4,4,0.04);
-    border:1px solid var(--line);
-    border-radius:16px;
-    margin-bottom:clamp(2.2rem, 2rem + 2vw, 3.2rem);
-  }
-  .ba-label{
-    font-weight:800;
-    font-size:0.68rem;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    display:block;
-    margin-bottom:0.6rem;
-  }
-  .ba-before .ba-label{color:var(--crimson);}
-  .ba-after .ba-label{color:var(--teal);}
-  .ba-tombstones{display:flex; gap:0.6rem;}
-  .tombstone--mini{
-    max-width:118px;
-    padding:1rem 0.6rem 0.7rem;
-    border-radius:42% 42% 6px 6px / 34px 34px 6px 6px;
-    background:#fff;
-    border:1px solid var(--line);
-  }
-  .tombstone--mini .rip{font-size:0.55rem; margin-bottom:0.3rem;}
-  .tombstone--mini .meeting-name{font-size:0.74rem; margin-bottom:0; text-decoration-thickness:1.5px;}
-  .ba-arrow{font-size:1.5rem; font-weight:900; color:var(--ink-soft); line-height:1;}
-  .ba-after p{font-weight:700; color:var(--ink); font-size:0.96rem; max-width:16em; margin:0;}
-  @media (max-width:560px){
-    .before-after{flex-direction:column; align-items:flex-start;}
-    .ba-arrow{transform:rotate(90deg); align-self:center;}
-  }
-
-  .loop{
-    display:grid;
-    grid-template-columns:1fr auto 1fr auto 1fr;
-    gap:1.2rem;
-    align-items:start;
-  }
-  @media (max-width:900px){
-    .loop{grid-template-columns:1fr; gap:1.6rem;}
-    .loop .arrow{transform:rotate(90deg); justify-self:center;}
-  }
-
-  .step{
-    background:#fff;
-    border:1px solid var(--line);
-    border-top:4px solid var(--teal);
-    border-radius:14px;
-    padding:1.6rem 1.4rem;
-  }
-  .step .step-num{
-    font-weight:900;
-    font-size:0.8rem;
-    color:var(--teal);
-    letter-spacing:0.1em;
-    margin-bottom:0.7rem;
-    display:block;
-  }
-  .step h3{margin-bottom:0.5rem;}
-  .step p{color:var(--ink-soft); font-size:0.95rem;}
-  .arrow{
-    align-self:center;
-    color:var(--teal);
-    font-size:1.6rem;
-    font-weight:900;
-  }
-
-  /* ---------- features ---------- */
-  .features{background:var(--off-white); border-top:1px solid var(--line);}
-  .features-head{max-width:40em; margin-bottom:clamp(2.2rem, 2rem + 2vw, 3.2rem);}
-
-  .feature-grid{
-    display:grid;
-    grid-template-columns:1.3fr 1fr;
-    gap:1.4rem;
-  }
-  @media (max-width:880px){
-    .feature-grid{grid-template-columns:1fr;}
-  }
-
-  .feature-big{
-    background:var(--teal-dark);
-    color:var(--off-white);
-    border-radius:18px;
-    padding:clamp(1.8rem, 1.5rem + 1.5vw, 2.6rem);
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    min-height:300px;
-  }
-  .feature-big h3{font-size:var(--fs-h3); margin-bottom:0.7rem;}
-  .feature-big p{color:rgba(250,249,247,0.8); font-size:0.97rem;}
-  .feature-big .tag{
-    font-weight:800;
-    font-size:0.72rem;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:#7fe9e8;
-    margin-bottom:0.9rem;
-    display:block;
-  }
-
-  .feature-stack{display:flex; flex-direction:column; gap:1.4rem;}
-  .feature-small{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:1.5rem;
-    flex:1;
-  }
-  .feature-small .tag{
-    font-weight:800;
-    font-size:0.7rem;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--crimson);
-    margin-bottom:0.7rem;
-    display:block;
-  }
-  .feature-small h3{font-size:1.1rem; margin-bottom:0.4rem;}
-  .feature-small p{color:var(--ink-soft); font-size:0.92rem;}
-
-  .stat-row{display:flex; gap:1.8rem; margin-top:1.4rem; flex-wrap:wrap;}
-  .stat-row .stat{font-weight:900; font-size:1.6rem; color:#7fe9e8;}
-  .stat-row .stat-label{font-size:0.78rem; color:rgba(250,249,247,0.65); margin-top:0.2rem;}
-
-  /* ---------- pricing ---------- */
-  .pricing{background:var(--crimson-dark); color:var(--off-white);}
-  .pricing-head{max-width:36em; margin-bottom:clamp(2.2rem, 2rem + 2vw, 3rem);}
-  .pricing-head .lede{color:rgba(250,249,247,0.78);}
-
-  .price-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:1.4rem;
-  }
-  @media (max-width:760px){
-    .price-grid{grid-template-columns:1fr;}
-  }
-
-  .price-card{
-    background:var(--off-white);
-    color:var(--ink);
-    border-radius:18px;
-    padding:clamp(1.8rem, 1.5rem + 1vw, 2.4rem);
-    display:flex;
-    flex-direction:column;
-  }
-  .price-card.is-pro{
-    background:linear-gradient(180deg, #ffffff 0%, #fff3f3 100%);
-    border:3px solid var(--crimson-bright);
-    position:relative;
-    box-shadow:0 22px 50px -18px rgba(150,4,4,0.5);
-  }
-  @media (min-width:761px){
-    .price-card.is-pro{ transform:scale(1.04); }
-  }
-  .price-card .plan-name{font-weight:800; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal);}
-  .price-card.is-pro .plan-name{color:var(--crimson);}
-  .price-card .price{font-weight:900; font-size:2.6rem; margin:0.6rem 0 0.2rem;}
-  .price-card .price small{font-size:1rem; font-weight:600; color:var(--ink-soft);}
-  .price-card .limit{font-size:0.92rem; color:var(--ink-soft); margin-bottom:1.3rem;}
-  .price-card ul{list-style:none; padding:0; margin:0 0 1.6rem; display:flex; flex-direction:column; gap:0.6rem; font-size:0.92rem;}
-  .price-card li{padding-left:1.3em; position:relative;}
-  .price-card li::before{content:"+"; position:absolute; left:0; font-weight:900; color:var(--teal);}
-  .price-card.is-pro li::before{color:var(--crimson);}
-  .price-card .btn{margin-top:auto; align-self:flex-start;}
-  .badge{
-    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
-    background:var(--crimson-bright); color:#fff;
-    font-size:0.68rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase;
-    padding:0.4em 1.1em; border-radius:100px;
-    white-space:nowrap;
-    box-shadow:0 8px 16px -4px rgba(150,4,4,0.55);
-  }
-
-  /* ---------- social proof ---------- */
-  .proof{background:var(--off-white);}
-  .proof-head{max-width:36em; margin-bottom:clamp(2.2rem, 2rem + 2vw, 3rem);}
-
-  .quote-grid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:1.3rem;
-  }
-  @media (max-width:900px){
-    .quote-grid{grid-template-columns:1fr;}
-  }
-
-  .quote-card{
-    background:#fff;
-    border:1px solid var(--line);
-    border-left:5px solid var(--crimson);
-    border-radius:4px 14px 14px 4px;
-    padding:1.7rem 1.5rem;
-    display:flex;
-    flex-direction:column;
-  }
-  .quote-card p.quote-text{
-    font-size:1.02rem;
-    line-height:1.55;
-    margin-bottom:1.3rem;
-    color:var(--ink);
-  }
-  .quote-card .who{margin-top:auto;}
-  .quote-card .name{font-weight:800; font-size:0.95rem;}
-  .quote-card .role{font-size:0.82rem; color:var(--teal); font-weight:600;}
-
-  /* ---------- final cta ---------- */
-  .final-cta{
-    background:var(--teal-dark);
-    color:var(--off-white);
-    text-align:center;
-  }
-  .final-cta .inner{max-width:34em; margin:0 auto;}
-  .final-cta h2{margin-bottom:1rem;}
-  .final-cta .lede{color:rgba(250,249,247,0.78); margin:0 auto 2rem; text-align:center;}
-  .final-cta .btn-primary{background:var(--crimson); white-space:normal; text-align:center; max-width:300px; line-height:1.3;}
-  .final-cta .btn-primary:hover{background:var(--crimson-bright);}
-
-  footer{
-    background:var(--ink);
-    color:rgba(250,249,247,0.6);
-    padding:2rem var(--pad);
-    text-align:center;
-    font-size:0.85rem;
-  }
-  footer .wordmark{color:rgba(250,249,247,0.85); font-size:1rem; margin-bottom:0.4rem;}
-  footer .wordmark span{color:#ff6f6f;}
-
-  .reveal{opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease;}
-  .reveal.is-visible{opacity:1; transform:translateY(0);}
+:root {
+  --bg: #faf9f7;
+  --card: #fff;
+  --primary: #960404;
+  --primary-hover: #720303;
+  --primary-light: #F80707;
+  --danger: #F80707;
+  --danger-hover: #c00505;
+  --success: #039594;
+  --success-dark: #013131;
+  --text: #320101;
+  --text-muted: #6b4a4a;
+  --border: rgba(150,4,4,.12);
+  --radius: 10px;
+  --income-color: #039594;
+  --expense-color: #960404;
+  --teal: #039594;
+  --teal-dark: #013131;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Aileron', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; }
+nav {
+  width: 230px; background: var(--text); color: #fff; padding: 1.5rem 0;
+  display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 10;
+}
+nav .logo { padding: 0 1.25rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+nav .logo .logo-name { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.01em; }
+nav .logo .logo-name span { color: #ff8a8a; }
+nav .logo .logo-tagline { font-size: .65rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.45); margin-top: .15rem; }
+nav a {
+  display: flex; align-items: center; gap: .6rem; padding: .75rem 1.25rem;
+  color: rgba(255,255,255,.65); text-decoration: none; font-weight: 500; font-size: .95rem;
+  transition: background .15s, color .15s;
+}
+nav a:hover, nav a.active { background: rgba(255,255,255,.1); color: #fff; }
+nav a.active { border-right: 3px solid var(--primary-light); }
+main { margin-left: 230px; flex: 1; padding: 2rem; max-width: 1100px; }
+h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.card { background: var(--card); border-radius: var(--radius); padding: 1.25rem; border: 1px solid var(--border); }
+.card-label { font-size: .8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.card-value { font-size: 1.6rem; font-weight: 800; margin-top: .3rem; }
+.card-value.income { color: var(--teal); }
+.card-value.expense { color: var(--primary); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+.chart-box { background: var(--card); border-radius: var(--radius); padding: 1.25rem; border: 1px solid var(--border); }
+.chart-box h3 { font-size: .95rem; margin-bottom: 1rem; }
+@media (max-width: 800px) {
+  nav { width: 100%; position: fixed; bottom: 0; top: auto; flex-direction: row; padding: 0; z-index: 50; }
+  nav .logo { display: none; }
+  nav a { flex: 1; justify-content: center; padding: .75rem .5rem; font-size: .75rem; border-right: none !important; gap: .3rem; }
+  nav a.active { border-top: 3px solid var(--primary-light); border-right: none !important; }
+  main { margin-left: 0; margin-bottom: 70px; padding: 1.25rem; }
+  .charts { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .filter-bar { flex-direction: column; align-items: stretch; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-wrap table { min-width: 520px; }
+  .tx-header { flex-direction: column; align-items: flex-start !important; gap: .75rem; }
+  main { overflow-x: hidden; }
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .65rem .75rem; text-align: left; border-bottom: 1px solid var(--border); font-size: .9rem; }
+th { font-weight: 600; color: var(--text-muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+.type-income { color: var(--teal); font-weight: 600; }
+.type-expense { color: var(--primary); font-weight: 600; }
+.btn {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1rem;
+  border: none; border-radius: 6px; font-size: .85rem; font-weight: 600;
+  cursor: pointer; transition: background .15s; font-family: inherit;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: var(--danger-hover); }
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-teal:hover { background: var(--teal-dark); }
+.btn-sm { padding: .3rem .6rem; font-size: .78rem; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { background: rgba(150,4,4,.06); }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: .8rem; font-weight: 600; color: var(--text-muted); margin-bottom: .3rem; }
+.form-group input, .form-group select {
+  width: 100%; padding: .5rem .7rem; border: 1px solid var(--border);
+  border-radius: 6px; font-size: .9rem; font-family: inherit;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(50,1,1,.4); display: flex;
+  align-items: center; justify-content: center; z-index: 100;
+}
+.modal { background: var(--card); border-radius: var(--radius); padding: 1.5rem; width: 90%; max-width: 440px; }
+.modal h2 { font-size: 1.1rem; margin-bottom: 1.25rem; }
+.modal-actions { display: flex; gap: .6rem; justify-content: flex-end; margin-top: 1.25rem; }
+.filter-bar { display: flex; gap: .75rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+.filter-bar select, .filter-bar input { padding: .45rem .6rem; border: 1px solid var(--border); border-radius: 6px; font-size: .85rem; font-family: inherit; }
+.tag { display: inline-block; padding: .15rem .5rem; border-radius: 4px; font-size: .75rem; font-weight: 600; background: rgba(150,4,4,.08); color: var(--primary); }
+.cat-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.cat-item {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem;
+  background: var(--card); border: 1px solid var(--border); border-radius: 20px; font-size: .85rem;
+}
+.cat-item .cat-edit, .cat-item .cat-delete { background: none; border: none; cursor: pointer; font-size: .85rem; line-height: 1; padding: 0; }
+.cat-item .cat-edit { color: var(--teal); }
+.cat-item .cat-delete { color: var(--danger); font-size: 1rem; }
+.empty-state { text-align: center; color: var(--text-muted); padding: 3rem 1rem; }
+.page { display: none; }
+.page.active { display: block; }
+.recent-table { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
+.recent-table table { margin: 0; }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav-row">
-    <div class="wordmark">Nest<span>ly</span></div>
-    <nav class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#reviews">Reviews</a>
-    </nav>
-    <a class="btn btn-primary btn-small" href="#pricing">Get started free</a>
+<nav>
+  <div class="logo">
+    <div class="logo-name">Hotel <span>Consult</span></div>
+    <div class="logo-tagline">Support and Advice</div>
   </div>
-</header>
+  <a href="#dashboard" data-page="dashboard">📊 Dashboard</a>
+  <a href="#transactions" data-page="transactions">💰 Transactions</a>
+  <a href="#categories" data-page="categories">📁 Categories</a>
+  <a href="#export" data-page="export">📥 Export</a>
+</nav>
 
-<section class="hero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
-  <div class="wrap hero-inner">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow-pill"><span class="dot"></span> Async standups for remote teams</p>
-        <h1>Your stand-up just ate <mark>the best part of your morning</mark>.</h1>
-        <p class="hero-tagline">Skip the meeting. Keep the momentum.</p>
-        <p class="lede" style="margin-top:1.2rem;">
-          Nestly replaces it with three sharp questions, answered on your own time. Your team stays informed. Nobody loses their morning to a status update.
-        </p>
-        <div class="hero-cta-row">
-          <a class="btn btn-primary" href="#pricing">Get started free</a>
-          <span class="fine">Free for teams up to 5 — no credit card.</span>
-        </div>
-      </div>
-      <div class="checkin-card reveal">
-        <div class="checkin-head">
-          <div class="checkin-who">
-            <div class="checkin-avatar">SC</div>
-            <div>
-              <div class="checkin-name">Sarah · Check-in</div>
-              <div class="checkin-meta">Today at 9:04am</div>
-            </div>
-          </div>
-          <span class="checkin-via">via Slack</span>
-        </div>
-        <div class="checkin-block">
-          <span class="ci-label">YESTERDAY</span>
-          <p>Shipped the onboarding redesign, handed off to QA.</p>
-        </div>
-        <div class="checkin-block">
-          <span class="ci-label">TODAY</span>
-          <p>Fixing a mobile nav edge case, syncing with design after lunch.</p>
-        </div>
-        <div class="checkin-block" style="margin-bottom:0;">
-          <span class="ci-label">BLOCKERS</span>
-          <p>None — good to go.</p>
-        </div>
-        <div class="checkin-foot">
-          <div class="health-dots">
-            <span class="dot-bar filled"></span>
-            <span class="dot-bar filled"></span>
-            <span class="dot-bar filled"></span>
-            <span class="dot-bar filled"></span>
-            <span class="dot-bar"></span>
-            <span class="health-label">Team health: 4/5</span>
-          </div>
-          <span class="checked-pill">5/6 checked in</span>
-        </div>
-      </div>
+<main>
+  <!-- Dashboard -->
+  <div id="page-dashboard" class="page">
+    <h1>Dashboard</h1>
+    <div class="cards">
+      <div class="card"><div class="card-label">Total Balance</div><div class="card-value" id="total-balance">€0.00</div></div>
+      <div class="card"><div class="card-label">Total Income</div><div class="card-value income" id="total-income">€0.00</div></div>
+      <div class="card"><div class="card-label">Total Expenses</div><div class="card-value expense" id="total-expenses">€0.00</div></div>
+      <div class="card"><div class="card-label">Transactions</div><div class="card-value" id="total-count">0</div></div>
+    </div>
+    <div class="charts">
+      <div class="chart-box"><h3>Expenses by Category</h3><canvas id="pie-chart"></canvas></div>
+      <div class="chart-box"><h3>Monthly Overview</h3><canvas id="bar-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:1rem;">Recent Transactions</h3>
+      <div class="recent-table table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Type</th><th>Amount</th></tr></thead><tbody id="recent-tbody"></tbody></table></div>
     </div>
   </div>
-</section>
 
-<section class="section problem">
-  <div class="wrap">
-    <div class="problem-head" style="margin-bottom:0;">
-      <p class="eyebrow on-dark">The problem</p>
-      <h2>It's not the meeting. It's the interruption.</h2>
-      <p class="lede" style="margin-top:1rem;">
-        Daily standups are time-sinks that disrupt flow and force synchronous presence unnecessarily — pulling everyone into the same fifteen minutes, whether or not there's anything to say. The real cost isn't the time on the clock. It's the twenty minutes of focus on either side of it that nobody gets back.
-      </p>
+  <!-- Transactions -->
+  <div id="page-transactions" class="page">
+    <div class="tx-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <h1 style="margin:0;">Transactions</h1>
+      <button class="btn btn-primary" onclick="openModal()">+ Add Transaction</button>
+    </div>
+    <div class="filter-bar">
+      <label style="font-size:.85rem;font-weight:600;">Filter by month:</label>
+      <input type="month" id="filter-month" onchange="renderTransactions()">
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('filter-month').value='';renderTransactions()">Clear</button>
+    </div>
+    <div class="card">
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Type</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="tx-tbody"></tbody></table></div>
+      <div id="tx-empty" class="empty-state" style="display:none;">No transactions yet. Add one to get started!</div>
     </div>
   </div>
-</section>
 
-<section class="section how" id="how-it-works">
-  <div class="wrap">
-    <div class="how-head reveal">
-      <p class="eyebrow teal">How it works</p>
-      <h2>One loop. No calendar invite.</h2>
-    </div>
-    <div class="before-after reveal">
-      <div class="ba-before">
-        <span class="ba-label">Before</span>
-        <div class="ba-tombstones">
-          <div class="tombstone tombstone--mini">
-            <span class="rip">R.I.P.</span>
-            <p class="meeting-name">Daily Standup</p>
-          </div>
-          <div class="tombstone tombstone--mini">
-            <span class="rip">R.I.P.</span>
-            <p class="meeting-name">Status Sync</p>
-          </div>
-        </div>
-      </div>
-      <div class="ba-arrow" aria-hidden="true">→</div>
-      <div class="ba-after">
-        <span class="ba-label">After</span>
-        <p>Three questions, async. Done before your coffee's cold.</p>
+  <!-- Categories -->
+  <div id="page-categories" class="page">
+    <h1>Categories</h1>
+    <div class="card">
+      <h3>Add New Category</h3>
+      <div style="display:flex;gap:.5rem;margin-top:.75rem;">
+        <input type="text" id="new-cat" placeholder="Category name" style="flex:1;padding:.5rem .7rem;border:1px solid var(--border);border-radius:6px;font-size:.9rem;font-family:inherit;">
+        <button class="btn btn-primary" onclick="addCategory()">Add</button>
       </div>
     </div>
-    <div class="loop">
-      <div class="step reveal">
-        <span class="step-num">PROMPT</span>
-        <h3>Nestly asks three questions</h3>
-        <p>Short, specific check-in prompts go out async — no scheduling, no "can everyone hear me?"</p>
-      </div>
-      <div class="arrow reveal" aria-hidden="true">→</div>
-      <div class="step reveal">
-        <span class="step-num">RESPONSE</span>
-        <h3>Your team answers on their time</h3>
-        <p>Before coffee, after a meeting, whenever — answers take under two minutes, written, not performed.</p>
-      </div>
-      <div class="arrow reveal" aria-hidden="true">→</div>
-      <div class="step reveal">
-        <span class="step-num">SUMMARY</span>
-        <h3>Nestly writes the recap</h3>
-        <p>One clean summary, delivered to Slack. You read it in the time it takes to read it — not longer.</p>
-      </div>
+    <div class="card" style="margin-top:1rem;">
+      <h3>All Categories</h3>
+      <div class="cat-list" id="cat-list"></div>
     </div>
   </div>
-</section>
 
-<section class="section features" id="features">
-  <div class="wrap">
-    <div class="features-head reveal">
-      <p class="eyebrow">Features</p>
-      <h2>Built for Slack, and for noticing what standups miss.</h2>
-    </div>
-    <div class="feature-grid">
-      <div class="feature-big reveal">
-        <div>
-          <span class="tag">Slack delivery</span>
-          <h3>Updates land where the work already happens.</h3>
-          <p>No new app to check, no dashboard to remember. Check-in prompts and summaries post straight into the channels your team already lives in — Nestly disappears into the workflow instead of adding to it.</p>
-        </div>
-        <div class="stat-row">
-          <div>
-            <div class="stat">0</div>
-            <div class="stat-label">extra apps to open</div>
-          </div>
-          <div>
-            <div class="stat">1</div>
-            <div class="stat-label">channel, fully synced</div>
-          </div>
-        </div>
-      </div>
-      <div class="feature-big reveal" style="background:var(--crimson-dark);">
-        <div>
-          <span class="tag" style="color:#ffb3b3;">Team health score</span>
-          <h3>Weekly analytics on burnout risk and velocity.</h3>
-          <p>Nestly reads the pattern behind the answers — slowing response times, rising blocker mentions, flattening sentiment — and turns it into one number you can actually act on before someone burns out quietly.</p>
-        </div>
-      </div>
-    </div>
-    <div class="feature-stack" style="margin-top:1.4rem; flex-direction:row; flex-wrap:wrap;">
-      <div class="feature-small reveal" style="min-width:240px;">
-        <span class="tag">Async check-ins</span>
-        <h3>Three questions. That's it.</h3>
-        <p>Structured prompts keep updates brief by design — no rambling, no filler, no "let me share my screen."</p>
-      </div>
-      <div class="feature-small reveal" style="min-width:240px;">
-        <span class="tag">Automatic summaries</span>
-        <h3>Read the recap, skip the entries.</h3>
-        <p>Nestly rolls up every response into one summary, so you get the signal without reading the whole thread.</p>
-      </div>
+  <!-- Export -->
+  <div id="page-export" class="page">
+    <h1>Export Data</h1>
+    <div class="card">
+      <h3>Export Transactions as CSV</h3>
+      <p style="color:var(--text-muted);font-size:.9rem;margin:.75rem 0 1.25rem;">Download all your transaction records in CSV format.</p>
+      <div id="export-summary" style="margin-bottom:1rem;font-size:.9rem;"></div>
+      <button class="btn btn-primary" onclick="exportCSV()">Download CSV</button>
     </div>
   </div>
-</section>
+</main>
 
-<section class="section pricing" id="pricing">
-  <div class="wrap">
-    <div class="pricing-head reveal">
-      <p class="eyebrow on-dark">Pricing</p>
-      <h2>Simple, by the seat.</h2>
-      <p class="lede" style="margin-top:1rem;">No tiers to decode. Free while you're small, $12 a seat once you're not.</p>
+<!-- Transaction Modal -->
+<div id="tx-modal" class="modal-overlay" style="display:none;" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h2 id="modal-title">Add Transaction</h2>
+    <input type="hidden" id="edit-id">
+    <div class="form-row">
+      <div class="form-group"><label>Amount</label><input type="number" id="tx-amount" step="0.01" min="0.01" placeholder="0.00"></div>
+      <div class="form-group"><label>Type</label><select id="tx-type"><option value="expense">Expense</option><option value="income">Income</option></select></div>
     </div>
-    <div class="price-grid">
-      <div class="price-card reveal">
-        <span class="plan-name">Free</span>
-        <div class="price">$0</div>
-        <div class="limit">Up to 5 seats</div>
-        <ul>
-          <li>Async 3-question check-ins</li>
-          <li>Automatic summaries</li>
-          <li>Slack delivery</li>
-        </ul>
-        <a class="btn btn-primary" href="#" style="background:var(--teal);">Start free</a>
-      </div>
-      <div class="price-card is-pro reveal">
-        <span class="badge">Most Popular</span>
-        <span class="plan-name">Pro</span>
-        <div class="price">$12<small>/seat/mo</small></div>
-        <div class="limit">6+ seats</div>
-        <ul>
-          <li>Everything in Free</li>
-          <li>Team health score</li>
-          <li>Priority support</li>
-        </ul>
-        <a class="btn btn-primary" href="#">Get started free</a>
-      </div>
+    <div class="form-row">
+      <div class="form-group"><label>Category</label><select id="tx-category"></select></div>
+      <div class="form-group"><label>Date</label><input type="date" id="tx-date"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTransaction()">Save</button>
     </div>
   </div>
-</section>
+</div>
 
-<section class="section proof" id="reviews">
-  <div class="wrap">
-    <div class="proof-head reveal">
-      <p class="eyebrow">Social proof</p>
-      <h2>Testimonials from the front lines.</h2>
-    </div>
-    <div class="quote-grid">
-      <div class="quote-card reveal">
-        <p class="quote-text">"We tracked it for a full sprint before I believed it: 2.5 hours of deep work back per person, per week, the moment we dropped our 9am sync. Our 14-person eng team hasn't missed a standup since — because there isn't one anymore."</p>
-        <div class="who">
-          <div class="name">Sarah Chen</div>
-          <div class="role">Head of Ops, Orbit Design</div>
-        </div>
-      </div>
-      <div class="quote-card reveal">
-        <p class="quote-text">"I used to sit through the 9:00 AM 'uh, what did I do yesterday' circus with eleven people staring at a Zoom grid. Now the Nestly summary hits Slack at 8:47 and I read it with my coffee. We haven't booked a live standup in four months."</p>
-        <div class="who">
-          <div class="name">Marcus Thorne</div>
-          <div class="role">Founder, Syntax Engineering</div>
-        </div>
-      </div>
-      <div class="quote-card reveal">
-        <p class="quote-text">"Context-switching just to type 'no blockers' was showing up in our own cycle-time chart — I could point to the dip. Since we switched to Nestly, PRs ship about a day faster and nobody's calendar has a 9am hole in it."</p>
-        <div class="who">
-          <div class="name">Elena Rodriguez</div>
-          <div class="role">Engineering Lead, Bloom</div>
-        </div>
-      </div>
+<!-- Category Edit Modal -->
+<div id="cat-modal" class="modal-overlay" style="display:none;" onclick="if(event.target===this)closeCatModal()">
+  <div class="modal">
+    <h2>Rename Category</h2>
+    <input type="hidden" id="cat-edit-old">
+    <div class="form-group"><label>Category Name</label><input type="text" id="cat-edit-name"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeCatModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCategoryEdit()">Save</button>
     </div>
   </div>
-</section>
-
-<section class="section final-cta">
-  <div class="wrap inner">
-    <p class="eyebrow on-dark">Last thing</p>
-    <h2>Reclaim your mornings.</h2>
-    <p class="lede">Five seats, free, forever. Upgrade only when your team outgrows it.</p>
-    <a class="btn btn-primary" href="#pricing">Start your first async standup today — free.</a>
-  </div>
-</section>
-
-<footer>
-  <div class="wordmark">Nest<span>ly</span></div>
-  <p>Skip the meeting. Keep the momentum.</p>
-</footer>
+</div>
 
 <script>
-  (function(){
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var targets = document.querySelectorAll('.reveal, .tombstone');
-    if(reduceMotion || !('IntersectionObserver' in window)){
-      targets.forEach(function(el){ el.classList.add('is-visible'); });
-      return;
-    }
-    var observer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    targets.forEach(function(el){ observer.observe(el); });
-  })();
-</script>
+const INITIAL_CATEGORIES = ['Salary', 'Food', 'Transport', 'Entertainment', 'Shopping', 'Bills', 'Health', 'Education', 'Other'];
+const COLORS = ['#960404','#039594','#F80707','#013131','#320101','#05F9F8','#f59e0b','#8b5cf6','#ec4899','#06b6d4','#84cc16','#f97316'];
 
+function getData() { return JSON.parse(localStorage.getItem('hc_transactions') || '[]'); }
+function setData(d) { localStorage.setItem('hc_transactions', JSON.stringify(d)); }
+function getCategories() {
+  const stored = localStorage.getItem('hc_categories');
+  if (stored) return JSON.parse(stored);
+  setCategories(INITIAL_CATEGORIES);
+  return [...INITIAL_CATEGORIES];
+}
+function setCategories(c) { localStorage.setItem('hc_categories', JSON.stringify(c)); }
+
+function fmt(n) { return '€' + Math.abs(n).toFixed(2); }
+
+let pieChart, barChart;
+
+function updateDashboard() {
+  const txs = getData();
+  const income = txs.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+  const expense = txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+  document.getElementById('total-balance').textContent = fmt(income - expense);
+  document.getElementById('total-balance').style.color = income - expense >= 0 ? 'var(--teal)' : 'var(--primary)';
+  document.getElementById('total-income').textContent = fmt(income);
+  document.getElementById('total-expenses').textContent = fmt(expense);
+  document.getElementById('total-count').textContent = txs.length;
+
+  const tbody = document.getElementById('recent-tbody');
+  const recent = [...txs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  tbody.innerHTML = recent.length ? recent.map(t => `<tr>
+    <td>${t.date}</td><td><span class="tag">${t.category}</span></td>
+    <td class="type-${t.type}">${t.type}</td>
+    <td class="type-${t.type}">${t.type === 'income' ? '+' : '-'}${fmt(t.amount)}</td>
+  </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:2rem;">No transactions yet</td></tr>';
+
+  updateCharts(txs);
+}
+
+function updateCharts(txs) {
+  const expByCat = {};
+  txs.filter(t => t.type === 'expense').forEach(t => { expByCat[t.category] = (expByCat[t.category] || 0) + t.amount; });
+  const pieLabels = Object.keys(expByCat);
+  const pieData = Object.values(expByCat);
+
+  if (pieChart) pieChart.destroy();
+  pieChart = new Chart(document.getElementById('pie-chart'), {
+    type: 'pie',
+    data: { labels: pieLabels, datasets: [{ data: pieData, backgroundColor: pieLabels.map((_, i) => COLORS[i % COLORS.length]) }] },
+    options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } } }
+  });
+
+  const months = {};
+  txs.forEach(t => {
+    const m = t.date.slice(0, 7);
+    if (!months[m]) months[m] = { income: 0, expense: 0 };
+    months[m][t.type] += t.amount;
+  });
+  const sortedMonths = Object.keys(months).sort();
+
+  if (barChart) barChart.destroy();
+  barChart = new Chart(document.getElementById('bar-chart'), {
+    type: 'bar',
+    data: {
+      labels: sortedMonths,
+      datasets: [
+        { label: 'Income', data: sortedMonths.map(m => months[m].income), backgroundColor: 'rgba(3,149,148,.7)' },
+        { label: 'Expense', data: sortedMonths.map(m => months[m].expense), backgroundColor: 'rgba(150,4,4,.7)' }
+      ]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }, scales: { y: { beginAtZero: true } } }
+  });
+}
+
+function renderTransactions() {
+  let txs = getData();
+  const filter = document.getElementById('filter-month').value;
+  if (filter) txs = txs.filter(t => t.date.startsWith(filter));
+  txs.sort((a, b) => b.date.localeCompare(a.date));
+
+  const tbody = document.getElementById('tx-tbody');
+  const empty = document.getElementById('tx-empty');
+  if (!txs.length) { tbody.innerHTML = ''; empty.style.display = ''; return; }
+  empty.style.display = 'none';
+  tbody.innerHTML = txs.map(t => `<tr>
+    <td>${t.date}</td><td><span class="tag">${t.category}</span></td>
+    <td class="type-${t.type}">${t.type}</td>
+    <td class="type-${t.type}">${t.type === 'income' ? '+' : '-'}${fmt(t.amount)}</td>
+    <td>
+      <button class="btn btn-outline btn-sm" onclick="editTransaction('${t.id}')">Edit</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteTransaction('${t.id}')">Delete</button>
+    </td>
+  </tr>`).join('');
+}
+
+function populateCategorySelect() {
+  const sel = document.getElementById('tx-category');
+  sel.innerHTML = getCategories().map(c => `<option value="${c}">${c}</option>`).join('');
+}
+
+function openModal(tx) {
+  populateCategorySelect();
+  document.getElementById('modal-title').textContent = tx ? 'Edit Transaction' : 'Add Transaction';
+  document.getElementById('edit-id').value = tx ? tx.id : '';
+  document.getElementById('tx-amount').value = tx ? tx.amount : '';
+  document.getElementById('tx-type').value = tx ? tx.type : 'expense';
+  document.getElementById('tx-category').value = tx ? tx.category : getCategories()[0];
+  document.getElementById('tx-date').value = tx ? tx.date : new Date().toISOString().slice(0, 10);
+  document.getElementById('tx-modal').style.display = '';
+}
+
+function closeModal() { document.getElementById('tx-modal').style.display = 'none'; }
+
+function saveTransaction() {
+  const amount = parseFloat(document.getElementById('tx-amount').value);
+  if (!amount || amount <= 0) return alert('Enter a valid amount');
+  const type = document.getElementById('tx-type').value;
+  const category = document.getElementById('tx-category').value;
+  const date = document.getElementById('tx-date').value;
+  if (!date) return alert('Select a date');
+
+  const txs = getData();
+  const editId = document.getElementById('edit-id').value;
+  if (editId) {
+    const idx = txs.findIndex(t => t.id === editId);
+    if (idx >= 0) txs[idx] = { ...txs[idx], amount, type, category, date };
+  } else {
+    txs.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), amount, type, category, date });
+  }
+  setData(txs);
+  closeModal();
+  renderTransactions();
+  updateDashboard();
+}
+
+function editTransaction(id) {
+  const tx = getData().find(t => t.id === id);
+  if (tx) openModal(tx);
+}
+
+function deleteTransaction(id) {
+  if (!confirm('Delete this transaction?')) return;
+  setData(getData().filter(t => t.id !== id));
+  renderTransactions();
+  updateDashboard();
+}
+
+function renderCategories() {
+  const cats = getCategories();
+  document.getElementById('cat-list').innerHTML = cats.length
+    ? cats.map(c => `<span class="cat-item">
+        ${c}
+        <button class="cat-edit" onclick="openCatEdit('${c.replace(/'/g, "\\'")}')" title="Rename">✎</button>
+        <button class="cat-delete" onclick="removeCategory('${c.replace(/'/g, "\\'")}')" title="Delete">&times;</button>
+      </span>`).join('')
+    : '<span style="color:var(--text-muted);font-size:.85rem;">No categories. Add one above.</span>';
+}
+
+function addCategory() {
+  const input = document.getElementById('new-cat');
+  const name = input.value.trim();
+  if (!name) return;
+  const cats = getCategories();
+  if (cats.includes(name)) return alert('Category already exists');
+  cats.push(name);
+  setCategories(cats);
+  input.value = '';
+  renderCategories();
+}
+
+function removeCategory(name) {
+  const cats = getCategories();
+  if (cats.length <= 1) return alert('You must keep at least one category.');
+  if (!confirm('Delete category "' + name + '"? Existing transactions will keep their category label.')) return;
+  setCategories(cats.filter(c => c !== name));
+  renderCategories();
+}
+
+function openCatEdit(name) {
+  document.getElementById('cat-edit-old').value = name;
+  document.getElementById('cat-edit-name').value = name;
+  document.getElementById('cat-modal').style.display = '';
+}
+
+function closeCatModal() { document.getElementById('cat-modal').style.display = 'none'; }
+
+function saveCategoryEdit() {
+  const oldName = document.getElementById('cat-edit-old').value;
+  const newName = document.getElementById('cat-edit-name').value.trim();
+  if (!newName) return alert('Enter a category name');
+  const cats = getCategories();
+  if (newName !== oldName && cats.includes(newName)) return alert('Category already exists');
+  const idx = cats.indexOf(oldName);
+  if (idx >= 0) cats[idx] = newName;
+  setCategories(cats);
+
+  if (newName !== oldName) {
+    const txs = getData();
+    txs.forEach(t => { if (t.category === oldName) t.category = newName; });
+    setData(txs);
+  }
+
+  closeCatModal();
+  renderCategories();
+}
+
+function exportCSV() {
+  const txs = getData();
+  if (!txs.length) return alert('No transactions to export');
+  const rows = [['Date', 'Type', 'Category', 'Amount']];
+  txs.sort((a, b) => b.date.localeCompare(a.date)).forEach(t => {
+    rows.push([t.date, t.type, t.category, t.amount.toFixed(2)]);
+  });
+  const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'budget_app_transactions.csv';
+  a.click();
+}
+
+function renderExport() {
+  const txs = getData();
+  const el = document.getElementById('export-summary');
+  el.textContent = txs.length ? `${txs.length} transaction(s) ready to export.` : 'No transactions to export yet.';
+}
+
+function navigate() {
+  const hash = location.hash.slice(1) || 'dashboard';
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  const page = document.getElementById('page-' + hash);
+  if (page) page.classList.add('active');
+  const link = document.querySelector(`nav a[data-page="${hash}"]`);
+  if (link) link.classList.add('active');
+
+  if (hash === 'dashboard') updateDashboard();
+  if (hash === 'transactions') renderTransactions();
+  if (hash === 'categories') renderCategories();
+  if (hash === 'export') renderExport();
+}
+
+window.addEventListener('hashchange', navigate);
+navigate();
+</script>
 </body>
 </html>
